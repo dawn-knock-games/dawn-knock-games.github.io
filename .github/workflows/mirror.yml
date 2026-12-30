@@ -1,0 +1,24 @@
+# 원본의 main을 이 저장소에 옮긴다. 15분마다 확인하고, 바로 하려면 Actions에서 Run workflow
+name: mirror
+on:
+  schedule: [{ cron: '7,22,37,52 * * * *' }]
+  workflow_dispatch:
+permissions: { contents: write, pages: write }
+concurrency: { group: mirror, cancel-in-progress: false }
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 옮기기
+        id: copy
+        env:
+          SOURCE: ${{ secrets.SOURCE }}
+          RENAME: ${{ secrets.RENAME }}
+          FORBID: ${{ secrets.FORBID }}
+        run: node .github/mirror.mjs
+      - name: 사이트 새로 만들기
+        if: steps.copy.outputs.changed == 'yes'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
