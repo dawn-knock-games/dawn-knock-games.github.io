@@ -1,7 +1,8 @@
-# 원본의 main을 이 저장소에 옮긴다. 15분마다 확인하고, 바로 하려면 Actions에서 Run workflow
+# 원본의 main을 이 저장소에 옮긴다. 10분마다 확인하고(GitHub 사정으로 늦거나 빠질 수 있다), 바로 하려면 Actions에서 Run workflow
 name: mirror
 on:
-  schedule: [{ cron: '7,22,37,52 * * * *' }]
+  schedule:
+    - cron: '4,14,24,34,44,54 * * * *'
   workflow_dispatch:
 permissions: { contents: write, pages: write }
 concurrency: { group: mirror, cancel-in-progress: false }
