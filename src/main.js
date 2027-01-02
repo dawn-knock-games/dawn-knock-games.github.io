@@ -8,7 +8,9 @@ import { createOffice } from './office.js';
 import { VISIT } from './motion.js';
 import * as sfx from './audio.js';
 import { initCrt, setRisk as crtRisk, burst as crtBurst, shake as shakeScreen, titleMode, updateBarrelMap, drawBezel } from './crt.js';
-import { initTape, tapeTick, tapePlay, tapePause, tapeStop, tapeRewind, tapeHit, osdOff, dots } from './vhs.js';
+import { initTape, tapeTick, tapePlay, tapePause, tapeStop, tapeRewind, tapeHit, osdOff } from './vhs.js';
+import { dots, installDot } from './dot.js';
+installDot();
 import { initMobile, isPhone, isTouch, tt, fitUi, uiZ } from './mobile.js';
 import { initApp, canFull, isFull, setFull, quitApp, canInstall, install, howTo, sendWays, sendFile, site } from './app.js';
 import { story, develop, print, fill, won } from './paper.js';
@@ -415,32 +417,32 @@ function renderHud() {
 }
 // 사무실 큰 CRT 모니터에 비치는 축소판 거래 화면(512×360): 상단 지표 · 종목 목록 · 선택 종목 캔들 · 주문 패널. 3D 화면에서 0.25초마다 다시 그린다.
 function drawMini(g, W, H) {
-  const m = S.market, UPc = '#00E676', DNc = '#FF4040', DIMc = '#6f8294';
-  g.fillStyle = '#05080b'; g.fillRect(0, 0, W, H);
+  const m = S.market, UPc = '#00E676', DNc = '#FF4040', DIMc = '#7d9f8a', AMB = '#dd9c33';
+  g.fillStyle = '#040906'; g.fillRect(0, 0, W, H);
   const r = profitRate(m), cd = hideCooldownLeft(S);
-  g.fillStyle = '#0c1319'; g.fillRect(0, 0, W, 44);
-  [[`STAGE ${S.stage || 1}/${CFG.STAGE.COUNT}`, clock(), '#e6ecef'], ['총자산', fe(totalAssets(m)), '#e6ecef'], ['현금', fe(m.cash), '#e6ecef'],
+  g.fillStyle = '#256b45'; g.fillRect(0, 44, W, 2); g.fillRect(112, 46, 2, H); g.fillRect(W - 128, 46, 2, H);
+  [[`STAGE ${S.stage || 1}/${CFG.STAGE.COUNT}`, clock(), '#c2dccb'], ['총자산', fe(totalAssets(m)), '#c2dccb'], ['현금', fe(m.cash), '#c2dccb'],
     ['수익률', (r >= 0 ? '+' : '') + r.toFixed(2) + '%', r >= 0 ? UPc : DNc], ['목표', goalRate(m).toFixed(1) + '%', '#FFB000']].forEach(([a, b, c], i) => {
-    const x = 10 + i * 100; g.fillStyle = DIMc; g.font = '11px sans-serif'; g.fillText(a, x, 16); g.fillStyle = c; g.font = 'bold 15px monospace'; g.fillText(b, x, 36);
+    const x = 10 + i * 100; g.fillStyle = AMB; g.font = '11px sans-serif'; g.fillText(a, x, 16); g.fillStyle = c; g.font = '15px Dot, monospace'; g.fillText(b, x, 36);
   });
   g.fillStyle = '#FFB000'; g.fillRect(410, 40, Math.min(1, goalRate(m) / 100) * 92, 3);
-  const LW = 112; g.fillStyle = '#0a1016'; g.fillRect(0, 46, LW, H - 46);
+  const LW = 112;
   STOCKS.forEach((s, i) => {
     const y = 50 + i * 56, on = s.sym === sel;
-    if (on) { g.fillStyle = '#132029'; g.fillRect(0, y, LW, 52); g.fillStyle = '#FFB000'; g.fillRect(0, y, 3, 52); }
-    g.fillStyle = s.special ? '#A855F7' : '#dfe6ea'; g.font = 'bold 12px sans-serif'; g.fillText(s.name, 8, y + 17);
+    if (on) { g.fillStyle = '#0e2c1b'; g.fillRect(0, y, LW, 52); g.fillStyle = '#FFB000'; g.fillRect(0, y, 3, 52); }
+    g.fillStyle = s.special ? '#A855F7' : '#c2dccb'; g.font = '12px Dot, sans-serif'; g.fillText(s.name, 8, y + 17);
     if (!m.listed[s.sym]) { g.fillStyle = DIMc; g.font = '11px sans-serif'; g.fillText('상장 대기 03:00', 8, y + 40); return; }
     const pct = (m.prices[s.sym] / m.ref[s.sym] - 1) * 100;
-    g.font = '12px monospace'; g.fillStyle = '#cfd8e3'; g.fillText(fe(m.prices[s.sym]), 8, y + 40);
+    g.font = '12px Dot, monospace'; g.fillStyle = '#c2dccb'; g.fillText(fe(m.prices[s.sym]), 8, y + 40);
     g.fillStyle = pct >= 0 ? UPc : DNc; g.textAlign = 'right'; g.fillText((pct >= 0 ? '+' : '') + pct.toFixed(2) + '%', LW - 6, y + 40); g.textAlign = 'left';
   });
   const CX = LW + 6, CW = W - LW - 6 - 130, st = STOCKS.find((x) => x.sym === sel);
   const pct = m.listed[sel] ? (m.prices[sel] / m.ref[sel] - 1) * 100 : 0;
-  g.fillStyle = '#e6ecef'; g.font = 'bold 14px sans-serif'; g.fillText(st.name, CX + 4, 66);
-  g.fillStyle = pct >= 0 ? UPc : DNc; g.font = 'bold 17px monospace'; g.fillText(m.listed[sel] ? fe(m.prices[sel]) : '—', CX + 10 + g.measureText(st.name).width * 1.25, 66);
+  g.fillStyle = '#c2dccb'; g.font = '14px Dot, sans-serif'; g.fillText(st.name, CX + 4, 66);
+  g.fillStyle = pct >= 0 ? UPc : DNc; g.font = '17px Dot, monospace'; g.fillText(m.listed[sel] ? fe(m.prices[sel]) : '—', CX + 10 + g.measureText(st.name).width * 1.25, 66);
   const cur = m.cur[sel], list = (cur && cur.n > 0 ? m.candles[sel].concat([cur]) : m.candles[sel]).slice(-36);
   const top = 78, ph = H - top - 60, vh = 40;
-  g.strokeStyle = '#1b2631'; g.lineWidth = 1;
+  g.strokeStyle = '#173d28'; g.lineWidth = 1;
   for (let k = 0; k <= 4; k++) { const y = top + (ph * k) / 4 + 0.5; g.beginPath(); g.moveTo(CX, y); g.lineTo(CX + CW, y); g.stroke(); }
   if (list.length) {
     let hi = -Infinity, lo = Infinity, vmax = 1;
@@ -454,11 +456,11 @@ function drawMini(g, W, H) {
       const vv = (c.v / vmax) * vh; g.globalAlpha = 0.6; g.fillRect(Math.round(x - bw * 0.35), H - 8 - vv, Math.max(1, Math.round(bw * 0.7)), vv); g.globalAlpha = 1;
     });
   } else { g.fillStyle = DIMc; g.font = '13px sans-serif'; g.fillText('상장 대기 중…', CX + 10, top + 30); }
-  const RX = W - 126; g.fillStyle = '#0a1016'; g.fillRect(RX, 46, 126, H - 46);
-  g.fillStyle = '#0d6b3c'; g.fillRect(RX + 6, 54, 56, 22); g.fillStyle = '#1a2128'; g.fillRect(RX + 64, 54, 56, 22);
+  const RX = W - 126;
+  g.fillStyle = '#0d6b3c'; g.fillRect(RX + 6, 54, 56, 22); g.fillStyle = '#08150d'; g.fillRect(RX + 64, 54, 56, 22);
   g.font = 'bold 12px sans-serif'; g.textAlign = 'center'; g.fillStyle = '#eafff0'; g.fillText('매수', RX + 34, 70); g.fillStyle = '#ff9a9a'; g.fillText('매도', RX + 92, 70);
   const h = m.holdings[sel], pos = h.qty ? `롱 ${fe(h.qty)}주` : h.sq ? `숏 ${fe(h.sq)}주` : '포지션 없음';
-  g.fillStyle = '#aeb8bf'; g.font = '11px sans-serif'; g.fillText(pos, RX + 63, 100);
+  g.fillStyle = '#c2dccb'; g.font = '11px sans-serif'; g.fillText(pos, RX + 63, 100);
   g.fillStyle = '#0f5a32'; g.fillRect(RX + 6, 112, 114, 30); g.fillStyle = '#eafff0'; g.font = 'bold 12px sans-serif'; g.fillText(st.name.split(' ')[0] + ' 매수', RX + 63, 132);
   g.fillStyle = '#3a1414'; g.fillRect(RX + 6, 150, 114, 22); g.fillStyle = '#ff7a7a'; g.font = '11px sans-serif'; g.fillText('⚠ 비상 전량 청산', RX + 63, 165);
   g.fillStyle = cd > 0 ? '#FFB000' : '#5fe39a'; g.font = 'bold 12px monospace'; g.fillText(cd > 0 ? `은신 대기 ${Math.ceil(cd)}s` : '은신 가능', RX + 63, 196);
@@ -609,6 +611,7 @@ function saveSound() { try { localStorage.setItem('bm_sound', JSON.stringify({ f
 function volLabels() {
   const fx = Math.round(sfx.fxVolume() * 100), bg = Math.round(sfx.musicVolume() * 100);
   $('vol-fx').value = $('vol-fx-t').value = fx; $('vol-bg').value = $('vol-bg-t').value = bg;
+  for (const id of ['vol-fx', 'vol-fx-t', 'vol-bg', 'vol-bg-t']) $(id).style.setProperty('--v', `${$(id).value}%`);   // 비디오 메뉴의 음량 막대: 여기까지 칸이 찬다
   document.querySelectorAll('.vn').forEach((el) => { el.value = el.dataset.v === 'fx' ? fx : bg; });
 }
 function setVol(kind, pct) {
@@ -1022,7 +1025,7 @@ function frame(now) {
   document.body.classList.toggle('door-near', near); document.body.classList.toggle('knock-tip', knockTip); placeTips(); placeCall();
   crtRisk(playing() && camDead() ? 40 : playing() && S.mode !== 'trade' ? (S.mon.pos < 3 && S.elapsedTime < S.mon.glitchUntil && S.mode === 'cctv' ? 70 : (S.hiding && (S.mon.inside || S.mon.hunting || S.mon.lockerBurst) ? 22 : peepSide ? [0, 0, 8, 28][monNear()] : S.mode === 'cctv' ? [0, 0, 15, 30][fakeActive(S) ? 3 : monNear()] : [0, 0, 15, 90][fakeActive(S) ? 3 : monNear()])) : 0); // 은신 중 뒤지는 장면은 노이즈를 줄여 틈으로 보이게. CCTV는 문 앞(가짜 노크 포함)에서도 노이즈를 덜 얹어 실루엣이 보이게 한다 // 퉁퉁퉁사후르가 가까울수록 화면 노이즈 증가. 거래 화면은 노이즈·떨림 없이 차트 테두리만
   const m = S.mode, ni = (m === 'title' ? 1 : S.stage || 1) - 1;
-  office.setNight(CFG.STAGE.FLICKER[ni], CFG.STAGE.DIM[ni]);   // 단계가 오를수록 형광등이 잦게 꺼지고 조금 어둡다
+  office.setNight(CFG.STAGE.FLICKER[ni], CFG.STAGE.DIM[ni], ni);   // 단계가 오를수록 형광등이 잦게 꺼지고 조금 어둡다. 빛의 색과 테이프가 낡은 정도도 밤마다 다르다
   if (m === 'title') {
     const d = new Date(); office.setClock(d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60); // 타이틀: 실제 현재 시각
     titleVisit(dt); office.setStage(1, 12); office.setMonster(null); office.update(dt, now / 1000); office.render(now);
@@ -1136,7 +1139,7 @@ function goTitle() {
   sfx.cutFx(); sfx.suspendAudio(false);   // 문이 삐걱이는 중에 나와도 그 소리가 타이틀까지 따라오지 않게
   osdOff(); dropPaper(); for (const id of ['end', 'pause']) $(id).classList.add('hidden');
   $('flash').style.opacity = 0; document.body.classList.remove('shaking'); closeMenu();
-  office.reset(); office.updateScreen(drawMini); S.mode = 'end'; setMode('title');
+  office.reset(); office.setTraces(1); office.updateScreen(drawMini); S.mode = 'end'; setMode('title');
   $('title').classList.remove('hidden'); $('t-set').classList.add('hidden'); $('t-stage').classList.add('hidden'); $('menu').classList.remove('hidden'); tmsg('');
   MENU[1].classList.toggle('dim', !hasSave()); menuSel(hasSave() ? 1 : 0); showBest();
 }
@@ -1223,20 +1226,30 @@ function storyOk() {
 $('btn-sy-ok').onclick = () => { if (!storyTyping()) storyOk(); };
 $('btn-sy-back').onclick = () => openStory(false);
 function openStages(open) {
+  if (feeding) return;
   $('t-stage').classList.toggle('hidden', !open); $('menu').classList.toggle('hidden', open); tmsg('');
   if (open) { si = unlockedStage() - 1; renderStages(); }
 }
+// 비디오테이프 꽂이: 밤마다 테이프 하나. 라벨은 손으로 쓴 글씨이고, 아직 못 여는 밤은 라벨이 뜯겨 있다
+const TAPES = ['첫째 밤', '둘째 밤', '셋째 밤', '넷째 밤', '마지막 밤'];
+const hand = (s, n) => [...s].map((ch, i) => { const a = Math.sin(n * 7.3 + i * 4.1), b = Math.sin(n * 3.7 + i * 9.2); return `<i style="transform:rotate(${(a * 5).toFixed(1)}deg) translateY(${(b * 1.3).toFixed(1)}px)">${ch === ' ' ? '&nbsp;' : ch}</i>`; }).join('');
 function renderStages() {
   const u = unlockedStage(), done = bestStage();
   $('st-list').innerHTML = Array.from({ length: CFG.STAGE.COUNT }, (_, i) => {
     const n = i + 1, lock = n > u;
     const s = lock ? '<span class="st-s"><i class="lk"></i>잠김</span>' : n <= done ? '<span class="st-s ok">CLEAR</span>' : '<span class="st-s">도전 가능</span>';
     const G = CFG.STAGE, d = `출현 ×${G.P[i]} · 숨을 시간 ${(CFG.MON.DOOR_CUE * G.CUE[i] * (1 - CFG.MON.HUSH_K)).toFixed(1)}초 · 강탈 ${+(CFG.STEAL[i] * 100).toFixed(1)}%`; // 단계별 난이도 한 줄
-    return `<button class="st${lock ? ' lock' : ''}${i === si ? ' sel' : ''}" data-st="${n}"${lock ? ' disabled' : ''}><span>STAGE ${n}<small class="st-d">${d}</small></span>${s}</button>`;
+    return `<button class="st n${n}${lock ? ' lock' : ''}${i === si ? ' sel' : ''}" data-st="${n}"${lock ? ' disabled' : ''}><span class="tp-no"><small>STAGE</small>${n}</span><span class="tp-l"><b>${hand(TAPES[i], n)}</b><small class="st-d">${lock ? '' : d.split(' · ').map((x) => x.replaceAll(' ', '&nbsp;')).join('&nbsp;· ')}</small></span>${s}</button>`;
   }).join('');
 }
-function stageSel(i) { const u = unlockedStage(); si = ((i % u) + u) % u; renderStages(); }
-$('st-list').addEventListener('click', (e) => { const b = e.target.closest('.st'); if (!b || b.disabled) return; start(null, Number(b.dataset.st)); });
+function stageSel(i) { if (feeding) return; const u = unlockedStage(); si = ((i % u) + u) % u; document.querySelectorAll('#st-list .st').forEach((b, k) => b.classList.toggle('sel', k === si)); }   // 다시 그리지 않아야 테이프가 미끄러져 나온다
+// 고른 테이프를 뽑아 기기에 넣는다: 그림은 TAPE_IN 동안이고, 철컥 소리와 'PLAY ▶'는 밤이 시작될 때 난다
+const TAPE_IN = 340; let feeding = 0;
+function feedTape(n) {
+  if (feeding) return; stageSel(n - 1); if (still.matches) return start(null, n);
+  $('t-stage').classList.add('feed'); feeding = setTimeout(() => { feeding = 0; $('t-stage').classList.remove('feed'); start(null, n); }, TAPE_IN);
+}
+$('st-list').addEventListener('click', (e) => { const b = e.target.closest('.st'); if (!b || b.disabled) return; feedTape(Number(b.dataset.st)); });
 $('st-list').addEventListener('mouseover', (e) => { const b = e.target.closest('.st'); if (b && !b.disabled && Number(b.dataset.st) - 1 !== si) stageSel(Number(b.dataset.st) - 1); });
 $('btn-st-back').onclick = () => openStages(false);
 function menuAct(act) {
@@ -1339,7 +1352,7 @@ addEventListener('keydown', (e) => {
     if (stageOpen()) {
       if (k === 'ArrowDown' || k === 'KeyS') { sfx.blip('buy'); stageSel(si + 1); }
       else if (k === 'ArrowUp' || k === 'KeyW') { sfx.blip('buy'); stageSel(si - 1); }
-      else if (k === 'Enter' || k === 'Space') { if (!(e.target && e.target.id === 'btn-st-back')) { e.preventDefault(); start(null, si + 1); } }
+      else if (k === 'Enter' || k === 'Space') { if (!(e.target && e.target.id === 'btn-st-back')) { e.preventDefault(); if (!e.repeat) feedTape(si + 1); } }
       else if (k === 'Escape') openStages(false);
       return;
     }

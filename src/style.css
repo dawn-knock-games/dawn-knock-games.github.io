@@ -41,14 +41,14 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #side section{flex:1;min-height:0;display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
 #side h3{font-size:12px;padding:6px 10px;color:var(--dim);background:#0d141b;letter-spacing:.06em}
 #side ul{list-style:none;overflow:auto;flex:1;padding:4px 10px}
-#side li{font-size:12.5px;line-height:1.45;padding:5px 0;border-bottom:1px dashed #1a2530;word-break:keep-all}
+#side li{font-size:12.5px;line-height:1.45;padding:5px 0;border-bottom:1px dashed #173d28;word-break:keep-all}
 #side li small{color:var(--dim);font-family:ui-monospace,Consolas,'Malgun Gothic',monospace;margin-right:6px}
 /* 통합 피드: 종류별 글자색과 꼬리표, 거르기(#feed[data-f]) */
 #log li.k-hint{color:#c9b27a}
 #log li.k-sys{color:#e6a97a}
 #log li.k-sys.horror{color:var(--warn);font-weight:700}
 #log li.k-news.horror{color:var(--warn)}
-#log .tg{display:inline-block;min-width:30px;margin-right:6px;padding:0 4px;font-size:10.5px;font-weight:600;text-align:center;border:1px solid;border-radius:2px;line-height:15px}
+#log .tg{display:inline-block;min-width:30px;margin-right:6px;padding:0 4px;font-size:10.5px;font-weight:600;text-align:center;border:1px solid;line-height:15px}
 #log .k-news .tg{color:#cfd8de;border-color:#4a5a66}
 #log .k-hint .tg{color:#e2c27a;border-color:#7a6a3a}
 #log .k-order .tg{color:#5fe39a;border-color:#2f6a4a}
@@ -230,7 +230,7 @@ select{background:#0b1218;color:var(--txt);border:1px solid var(--line);padding:
 .mi.dim{opacity:.5}
 #t-set{display:flex;flex-direction:column;gap:12px;max-width:320px;color:#9bd8ae;font-size:16px}
 #t-set.hidden{display:none}
-#t-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:min(380px,84vw);display:flex;flex-direction:column;gap:10px;padding:18px;background:rgba(0,0,0,.78);border:1px solid #2c6b44}
+#t-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:min(560px,90vw);display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px;background:repeating-linear-gradient(91deg,rgba(0,0,0,.28) 0 1px,transparent 1px 5px,rgba(255,190,120,.02) 5px 6px,transparent 6px 13px),linear-gradient(180deg,#1d130b,#120b06);border:1px solid #3a2716;box-shadow:0 18px 60px #000,inset 0 1px 0 rgba(255,210,150,.12)}   /* 나무 꽂이 */
 #t-stage.hidden{display:none}
 /* 스토리 안내(고용 계약서): 줄마다 차례로 나타남 */
 #t-story{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:min(600px,92vw);max-height:90vh;overflow:auto;scroll-padding-bottom:104px;display:flex;flex-direction:column;gap:10px;padding:20px 24px 0;background:rgba(0,0,0,.86);border:1px solid #2c6b44;color:#9bd8ae}   /* scroll-padding: 치는 줄과 서명란이 아래에 붙은 버튼 칸에 가리지 않게 */
@@ -262,8 +262,29 @@ select{background:#0b1218;color:var(--txt);border:1px solid var(--line);padding:
 .sy-cur{display:inline-block;width:.55em;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#9bd8ae;animation:sycur .9s steps(1) infinite}
 @keyframes sycur{50%{opacity:0}}
 @keyframes syin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.st-h{color:#9bd8ae;font-weight:700;letter-spacing:.2em;text-align:center;font-size:14px;margin-bottom:4px}
-#st-list{display:flex;flex-direction:column;gap:10px}
+.st-h{color:#d9b27a;letter-spacing:.2em;text-align:center;font:16px Dot,ui-monospace,Consolas,monospace;margin:2px 0}
+#st-list{display:flex;flex-direction:column;gap:9px}
+/* 비디오테이프의 등: 검은 플라스틱 위에 종이 라벨. --c: 그 밤의 불빛 색(config.js FX.NIGHT), --pg: 종이가 바랜 정도 */
+#title #t-stage *{text-shadow:none}
+#st-list .st{position:relative;padding:5px 12px 5px 0;gap:12px;border:0;border-radius:3px;color:#a8a296;letter-spacing:0;background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,255,255,.035) 3px 4px) 0 0/58px 100% no-repeat,linear-gradient(180deg,#34332f 0,#1b1b19 14%,#141412 82%,#070707 100%);box-shadow:0 7px 0 -3px #0a0603,0 9px 10px -2px #000,inset 0 0 0 1px #000;transition:transform .16s ease-out}
+#st-list .st:hover{border:0}
+#st-list .n1{--c:#8fd8bd;--pg:#e6dfca}#st-list .n2{--c:#b9c24a;--pg:#dfd6b8}#st-list .n3{--c:#dd9c33;--pg:#d6c9a2}#st-list .n4{--c:#5f8fd6;--pg:#c9bd98}#st-list .n5{--c:#b3261a;--pg:#b8ab88}
+.tp-no{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;gap:3px;font:24px/1 Dot,ui-monospace,Consolas,monospace;color:#cfc9bb}
+.tp-no small{font-size:11px;color:#7d776a}
+.tp-l{flex:1;min-width:0;padding:5px 12px 9px;color:#1d2440;background:linear-gradient(0deg,var(--c) 0 4px,transparent 4px 6px,var(--c) 6px 7px,transparent 7px),radial-gradient(ellipse 30% 60% at 86% 20%,rgba(90,60,20,calc(.1*var(--w,1))),transparent),linear-gradient(90deg,rgba(0,0,0,.12),transparent 4% 96%,rgba(0,0,0,.14)),var(--pg)}
+#st-list .n3,#st-list .n4{--w:2}#st-list .n5{--w:4}
+.tp-l b{display:block;font:700 clamp(19px,2.3vw,23px)/1.25 'Malgun Gothic','Apple SD Gothic Neo',sans-serif;white-space:nowrap;filter:url(#pen)}
+.tp-l i{display:inline-block;font-style:normal}
+#st-list .st-d{margin-top:0;font-size:12px;color:#322c1f}
+#st-list .st-s{flex:0 0 auto;min-width:58px;text-align:center;color:#a8a296}
+#st-list .st-s.ok{padding:2px 5px;border:2px solid #c23a2a;color:#e0503c;font:13px/1.2 Dot,ui-monospace,Consolas,monospace;transform:rotate(-7deg)}   /* 깬 밤: 붉은 도장 */
+#st-list .st.sel{box-shadow:0 7px 0 -3px #0a0603,0 12px 18px -2px #000,inset 0 0 0 1px #000,0 0 18px rgba(255,200,110,.3);transform:translateX(-14px)}
+#st-list .st.sel .tp-no{color:#ffcf6a}#st-list .st.sel .st-s:not(.ok){color:#ffcf6a}
+#st-list .st:not(.sel):not(.lock){filter:brightness(.72)}
+#st-list .lock,#st-list .lock:hover{opacity:1;filter:brightness(.6)}
+#st-list .lock .tp-l{flex:0 1 auto;width:46%;margin-right:auto;clip-path:polygon(0 0,71% 0,78% 9%,70% 22%,84% 33%,76% 47%,92% 58%,81% 71%,88% 83%,79% 100%,0 100%)}   /* 라벨이 뜯겨 나갔다 */
+#t-stage .mi2{color:#d9b27a;border-color:#4a3219;background:rgba(0,0,0,.35)}#t-stage .mi2:hover{border-color:#d9b27a}
+.feed #st-list .st.sel{z-index:1;transition:transform .34s cubic-bezier(.5,0,.9,.6);transform:translateX(120vw)}
 .st{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;background:#0a1a10;border:2px solid #2c6b44;color:#9bd8ae;font-size:clamp(16px,2vw,20px);font-weight:700;letter-spacing:.06em;cursor:pointer;text-align:left}
 .st:hover{background:#0f2417;border-color:#2c6b44}
 .st.sel{border-color:#7fffb0;color:#f4fff7;box-shadow:0 0 12px rgba(120,255,170,.45)}
@@ -280,6 +301,34 @@ select{background:#0b1218;color:var(--txt);border:1px solid var(--line);padding:
 .two{display:flex;gap:12px}
 .two>*{flex:1 1 0}
 .mi2{background:#0a1a10;border:1px solid #2c6b44;color:#9bd8ae;padding:9px}
+/* 일시정지·설정: 비디오 기기의 파란 설정 화면. 영문·숫자는 도트 글자, 한글은 검은 그림자를 두른 기본 글꼴. 고른 줄은 노란 띠와 ▶ */
+#pause,#t-set{--vb:#0d1774;--vy:#ffe45c}
+#pause{background:#070c42f2}
+#pause .card,#t-set{background:var(--vb);color:#eef1ff;text-shadow:1px 1px 0 #03062c}
+#pause .card{border-color:#2a37a8;box-shadow:0 0 0 6px #0a1260,0 20px 70px #000}
+#pause h2,#t-set::before{font:22px/29px Dot,ui-monospace,'Malgun Gothic',monospace;letter-spacing:.04em;color:#fff;text-align:left;animation:none}
+#pause h2{margin-bottom:0;font-weight:700;border-bottom:2px solid #5b68d8;padding-bottom:8px}
+#pause h2::before{content:'MENU ';font-weight:400}
+#pause p{text-align:left;color:#aeb7f2;font-size:13px}
+#t-set{padding:14px;max-width:348px;box-shadow:0 0 0 4px #0a1260}
+#t-set::before{content:'SETUP';border-bottom:2px solid #5b68d8;padding-bottom:4px}
+#pause button,#t-set button{position:relative;padding-left:34px;text-align:left;font-weight:700;letter-spacing:0;color:#eef1ff;border:1px solid #3543b8;background:#15208c;text-shadow:inherit}
+#pause button::before,#t-set button::before{content:'▶';position:absolute;left:13px;font:400 1em Dot,ui-monospace,monospace;opacity:0}
+#pause button:hover,#t-set button:hover,#pause button:focus-visible,#t-set button:focus-visible,#pause #btn-resume{color:#0a1150;background:var(--vy);border-color:var(--vy);text-shadow:none;outline:0;box-shadow:none}
+#pause button:hover::before,#t-set button:hover::before,#pause button:focus-visible::before,#t-set button:focus-visible::before,#pause #btn-resume::before{opacity:1}
+#pause .card:has(button:not(#btn-resume):hover) #btn-resume{color:var(--vy);background:#15208c}
+#pause .card:has(button:not(#btn-resume):hover) #btn-resume::before{opacity:0}
+#t-set .two button{padding-left:14px;word-break:keep-all}#t-set .two button::before{display:none}
+#pause .q,#t-set label{font-size:15px;font-weight:700}
+#pause select,#t-set select,#pause .vn,#t-set .vn{color:#fff;background:#070d4c;border:1px solid #5b68d8;text-shadow:none}
+#pause .vv,#t-set .vv,#pause .vn,#t-set .vn{font-family:Dot,ui-monospace,Consolas,monospace}
+/* 음량 막대: 칸칸이 찬다 */
+#pause input[type=range],#t-set input[type=range]{-webkit-appearance:none;appearance:none;height:16px;border-radius:0;background:repeating-linear-gradient(90deg,transparent 0 6px,var(--vb) 6px 9px),linear-gradient(90deg,var(--vy) var(--v,70%),#3442b4 0)}
+#pause input[type=range]::-webkit-slider-thumb,#t-set input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:22px;background:#fff;border:0;border-radius:0;box-shadow:0 0 0 2px var(--vb)}
+#pause input[type=range]::-moz-range-thumb,#t-set input[type=range]::-moz-range-thumb{width:8px;height:22px;background:#fff;border:0;border-radius:0;box-shadow:0 0 0 2px var(--vb)}
+#pause input[type=range]:focus-visible,#t-set input[type=range]:focus-visible{outline:2px solid var(--vy);outline-offset:3px}
+#t-set .vol input[type=range]{flex-shrink:1}#t-set select{min-width:0}
+@media (max-height:760px){#t-set{padding:10px 12px;gap:8px}#t-set::before{display:none}}
 #t-msg{min-height:20px;margin-top:8px;font-size:13px;color:#e0952e;font-family:ui-monospace,Consolas,'Malgun Gothic',monospace}
 .tv-bottom{display:flex;flex-direction:column;gap:10px}
 .notice{max-width:410px;padding:12px 16px 12px;background:rgba(2,14,8,.72);border:2px dashed #4aa86c;box-shadow:0 0 0 3px #03100a,0 0 0 5px #2f7a4c,0 0 18px rgba(60,255,130,.18);font-family:ui-monospace,Consolas,'Malgun Gothic',monospace;color:#9fe6b4}
@@ -349,12 +398,14 @@ body.on #app{animation:tvon .95s cubic-bezier(.25,.6,.3,1) both}
 
 .liq{color:#ff6b6b;font-weight:700}
 
-/* ───── 거래 화면: 불 꺼진 사무실의 낡은 단말기 ───── */
+/* ───── 거래 화면: 90년대 증권 단말기 ─────
+   칸 사이는 초록 선, 이름표는 호박색, 숫자와 영문은 도트 글꼴(dot.js). 글자와 버튼의 자리는 그대로이고 움직이는 것은 더하지 않는다 */
 :root{--bg:#030405;--panel:#080b0d;--line:#141a1f;--txt:#aeb8bf;--dim:#56626b;--up:#1fd673;--down:#e83a3a}
-#trade{background:#000}
-#top,#list,#center,#side,#bottom{background:linear-gradient(180deg,#0a0d10 0%,#070909 100%)}
-#side h3{background:#060809;color:#4e5a62}
-.stock.sel{background:#10161b}
+#trade{--panel:#040906;--line:#1b4a30;--down:#ff5348;--txt:#c2dccb;--dim:#7d9f8a;--amb:#dd9c33;--on:#0e2c1b;--edge:#2f7a4c;background:#256b45;color:var(--txt)}
+#trade :is(#clock,#assets,#cash,#goalv,.stagetag,#clock-left,#phead>:not(.pos),.stock .nm>span:first-child,.stock .pr,#pos-total,.posrow b,.posrow .pl2,.segs,.pcts,input,#preview dd,#log small,#mt-pos){font-family:Dot,ui-monospace,Consolas,'Malgun Gothic',monospace}
+#trade :is(.stock .nm>span:first-child,.seg,.pct){line-height:1.33}   /* 원래 글꼴(맑은 고딕)의 줄 높이 */
+:where(#trade) button{background:#08150d;border-color:#245c3d}:where(#trade) button:hover{background:#123222;border-color:#4fbf80}
+.stock.sel{background:var(--on)}.stock:hover{background:#0a1d12}
 #trade::before,#trade::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6}
 /* 필름 그레인(SVG 난수 무늬, 외부 파일 없음) + 더러운 유리 얼룩 + 깊은 비네팅 */
 #trade::after{
@@ -442,7 +493,7 @@ body.zooming #hud,body.zooming #h-hover,body.zooming #h-tips{visibility:hidden}
 #feed li em{font-style:normal;font-size:10px;border:1px solid #6a5a3a;color:#d8b46a;padding:0 3px}
 #log-pend button{float:right;padding:1px 7px;font-size:11px;background:#2a1010;border-color:#6a2a2a;color:#ffb0b0}
 #chart{cursor:crosshair}
-#cmenu{position:absolute;z-index:8;width:200px;background:#0b0f12f2;border:1px solid #3a4a55;box-shadow:0 6px 24px #000;display:flex;flex-direction:column;gap:4px;padding:8px}
+#cmenu{position:absolute;z-index:8;width:200px;background:#06100af2;border:3px double var(--edge);box-shadow:0 6px 24px #000;display:flex;flex-direction:column;gap:4px;padding:8px}
 #cmenu.hidden{display:none}
 #cmenu .cm-h{font-size:12px;color:#aeb8bf;margin-bottom:4px}#cmenu .cm-h b{color:#fff;font-size:14px}#cmenu .cm-h span{display:block;color:var(--dim);font-size:11px}
 #cmenu button{text-align:left;padding:6px 9px;font-weight:700}
@@ -465,26 +516,27 @@ body.zooming #hud,body.zooming #h-hover,body.zooming #h-tips{visibility:hidden}
 /* ───── 거래 화면 v3: 주문 티켓 · 내 포지션 · 알림 탭 ───── */
 #trade{grid-template-columns:236px minmax(0,1fr) 330px;grid-template-rows:64px minmax(0,1fr)}
 #top .cell{padding:6px 14px}
-#top .lb{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#top .lb em{font-style:normal;color:#8a7a55}
+#top .lb{font-size:11px;color:var(--amb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top .lb em{font-style:normal}
 #top .lb em.urgent{color:#ff6b6b;animation:blink .8s infinite}
-#top .lb .stagetag{color:#cfd8e3;font-weight:700}
+#top .lb .stagetag{color:var(--txt);font-weight:700}
 #top .lb .stagetag.hunt{color:#ff4040;animation:blink .8s infinite}
-#top .gauge{height:4px;margin-top:4px;border:0;background:#141c22}
-.timebar i{background:#4f6b7d}
+#top .gauge{height:4px;margin-top:4px;border:0;background:#10271a}
+#top .gauge::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 5px,#040906 5px 7px)}   /* 칸칸이 켜지는 막대 */
+.timebar i{background:#3f9f68}
 #top .goal{min-width:260px;flex:1.4}
 #top .clockcell{flex:1.35}   /* STAGE n/5 · 사냥 · 남은 시간이 잘리지 않게 */
 #top .acts{flex:0 0 auto;flex-direction:row;align-items:center;gap:6px;border-right:0}
 #top .acts button{padding:8px 10px;font-size:13px;white-space:nowrap}
-kbd{font:11px ui-monospace,Consolas,'Malgun Gothic',monospace;border:1px solid #3a4a55;border-bottom-width:2px;padding:0 4px;margin-left:5px;color:#9fb0bc;background:#0b1015}
+kbd{font:11px ui-monospace,Consolas,'Malgun Gothic',monospace;border:1px solid #2f7a4c;border-bottom-width:2px;padding:0 4px;margin-left:5px;color:#9fd6b3;background:#07140d}
 #list{display:flex;flex-direction:column;min-height:0}
-#list h3{font-size:11px;padding:7px 12px;color:#5d6d78;background:#060809;letter-spacing:.08em;border-bottom:1px solid var(--line)}
+#list h3{font-size:11px;padding:7px 12px;color:#ffb83d;background:#1c1304;letter-spacing:.08em;border-bottom:1px solid var(--line)}
 #list h3 small{float:right;font:12px ui-monospace,Consolas,'Malgun Gothic',monospace}
 #stocks{flex:0 0 auto}
 #positions{flex:1;overflow:auto;min-height:0}
-.posrow{padding:8px 10px 8px 12px;border-left:3px solid transparent;border-bottom:1px dashed #1a2530;cursor:pointer}
-.posrow:hover{background:#0e1419}
-.posrow.long{border-left-color:#1d6f8a}.posrow.short{border-left-color:#6b3fa0}.posrow.sel{background:#10161b}
+.posrow{padding:8px 10px 8px 12px;border-left:3px solid transparent;border-bottom:1px dashed var(--line);cursor:pointer}
+.posrow:hover{background:#0a1d12}
+.posrow.long{border-left-color:#1d6f8a}.posrow.short{border-left-color:#6b3fa0}.posrow.sel{background:var(--on)}
 .posrow .pl1,.posrow .pl2{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .posrow .side{font-size:12px}.posrow.long .side{color:#4fd1ff}.posrow.short .side{color:#d9b8ff}
 .posrow .pl2{font:13px ui-monospace,Consolas,'Malgun Gothic',monospace;margin-top:4px}
@@ -494,31 +546,31 @@ kbd{font:11px ui-monospace,Consolas,'Malgun Gothic',monospace;border:1px solid #
 #side{overflow:hidden}
 #side #ticket{flex:0 1 auto;overflow:auto;padding:10px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
 #ticket .tabs{display:grid;grid-template-columns:1fr 1fr}
-.tab{padding:9px;font-weight:700;font-size:15px;color:var(--dim);background:#0b1015}
+.tab{padding:9px;font-weight:700;font-size:15px;color:var(--dim);background:#07120b}
 .tab.buy.on{color:#04140b;background:#1fc46a;border-color:#1fc46a}
 .tab.sell.on{color:#1a0505;background:#ff5a5a;border-color:#ff5a5a}
 .tab small{font-size:11px;font-weight:500;margin-left:6px;opacity:.75}
 #ticket .acts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}
-.act{padding:6px 4px;font-size:12.5px;color:#8a98a2;background:#0b1015}
-.act.on{color:#e8eef2;background:#16222c;border-color:#5a7a8a;font-weight:700}
+.act{padding:6px 4px;font-size:12.5px;color:var(--dim);background:#07120b}
+.act.on{color:#f0fff5;background:#154429;border-color:#59d08c;font-weight:700}
 .act.has:not(.on){color:#d8b46a}
 .t-top{display:flex;gap:4px}
-.what{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;padding:6px 8px;background:#0b1015;border-left:3px solid;line-height:1.4}
-.q-btn{flex:0 0 28px;padding:0;font-size:14px;font-weight:700;color:#8fd0ff;background:#0b1015;border-color:#2a5a7a}
+.what{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;padding:6px 8px;background:#07120b;border-left:3px solid;line-height:1.4}
+.q-btn{flex:0 0 28px;padding:0;font-size:14px;font-weight:700;color:#ffb83d;background:#1c1304;border-color:#7a5a1c}
 .what.buy{border-color:#1fc46a}.what.short{border-color:#a855f7}.what.sell{border-color:#ff5a5a}.what.cover{border-color:#4fd1ff}
 #ticket .row{display:flex;align-items:center;gap:6px}
-#ticket .lb{width:56px;flex:0 0 56px;font-size:12px;color:var(--dim)}
+#ticket .lb{width:56px;flex:0 0 56px;font-size:12px;color:var(--amb)}
 .segs{display:flex;flex:1}.segs .seg{flex:1;padding:6px 4px;font-size:13px}
-.seg.on{background:#1d3b4a;border-color:#4fd1ff;color:#e8f8ff;font-weight:700}
+.seg.on{background:#154429;border-color:#59d08c;color:#f0fff5;font-weight:700}
 .stepper{display:flex;flex:1;min-width:0}
 .stepper button{width:30px;flex:0 0 30px;padding:6px 0;font-size:15px}
-.stepper input{flex:1;min-width:0;width:0;background:#0b1218;color:var(--txt);border:1px solid var(--line);border-left:0;border-right:0;padding:6px 8px;font-size:15px;text-align:right}
-.stepper input:disabled{color:#5d6d78}
+.stepper input{flex:1;min-width:0;width:0;background:#020503;color:#ffcf6a;border:1px solid #245c3d;border-left:0;border-right:0;padding:6px 8px;font-size:15px;text-align:right}
+.stepper input:disabled{color:#7d9f8a}
 .mini{padding:6px 8px;font-size:12px;flex:0 0 50px}
 .unit{font-size:12px;color:var(--dim);flex:0 0 50px}
 .pcts button{flex:1;padding:4px 0;font-size:12px}
 #lev-row.off{opacity:.3;pointer-events:none}
-#preview{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12.5px;padding:7px 9px;background:#0a0e12;border:1px solid #182129}
+#preview{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12.5px;padding:5px 7px;background:#020503;border:3px double var(--edge)}
 #preview dt{color:var(--dim)}
 #preview dd{text-align:right;font-family:ui-monospace,Consolas,'Malgun Gothic',monospace}
 #preview .err{color:#ffb000;font-family:Malgun Gothic,system-ui,sans-serif}
@@ -529,8 +581,8 @@ kbd{font:11px ui-monospace,Consolas,'Malgun Gothic',monospace;border:1px solid #
 #ticket .panic{padding:6px;font-size:12px;color:#ff9a9a;border-color:#4a1a1a;background:#140808}
 #side #feed{flex:1 1 140px;min-height:120px;display:flex;flex-direction:column;border-bottom:0}
 .ftabs{display:flex}
-.ftabs button{flex:1;padding:7px 2px;font-size:12px;border-width:0 0 2px;border-color:transparent;background:#060809;color:#6d7a83;position:relative}
-.ftabs button.on{color:#e8eef2;border-bottom-color:var(--warn)}
+.ftabs button{flex:1;padding:7px 2px;font-size:12px;border-width:0 0 2px;border-color:transparent;background:#1c1304;color:#a98a4e;position:relative}
+.ftabs button.on{color:#ffcf6a;border-bottom-color:var(--warn)}
 .ftabs button.new::after{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:#4fd1ff}
 .ftabs button.alert::after{background:#ff4040;box-shadow:0 0 6px #ff4040}
 #fee-total{font-size:11px;color:#7a6a4a;padding:3px 10px;text-align:right}
@@ -543,7 +595,7 @@ kbd{font:11px ui-monospace,Consolas,'Malgun Gothic',monospace;border:1px solid #
   .what{font-size:11.5px;padding:3px 7px}
   .stepper button,.stepper input,.segs .seg,.mini{padding-top:4px;padding-bottom:4px}
   .pcts button{padding:2px 0}
-  #preview{gap:0 10px;padding:4px 8px;font-size:12px}
+  #preview{gap:0 10px;padding:2px 6px;font-size:12px}
   .submit{padding:8px}
   #ticket .panic{padding:4px}
   #ticket #status{min-height:0}
@@ -560,7 +612,7 @@ kbd{font:11px ui-monospace,Consolas,'Malgun Gothic',monospace;border:1px solid #
 #side #feed{min-height:150px}
 #btn-resume{background:#0d3a22;border-color:#22a05a;color:#d6ffe6}#btn-resume:hover{background:#125230}
 .keys{font-size:13px;color:#7fb393}
-#chint{font-size:12px;color:#74838d}
+#chint{font-size:12px;color:var(--dim)}
 #end-desc{word-break:keep-all}
 .big.go{background:#0d3a22;border-color:#22a05a;color:#d6ffe6}.big.go:hover{background:#125230}
 .st-d{display:block;margin-top:3px;font-size:11.5px;font-weight:400;letter-spacing:0;color:#6fa585}
@@ -579,7 +631,7 @@ body.lowfx #center::after{animation:none!important}
 @keyframes near{0%,100%{opacity:1}50%{opacity:.8}}
 /* 안내 줄은 오른쪽 아래에 겹쳐 띄운다: 떴다 사라질 때 비상 청산 버튼과 피드를 밀지 않게 */
 #side{position:relative}
-#ticket #status{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:7px 14px 12px;background:#0d151b;border-top:1px solid #35506a;color:#c4d0d8}
+#ticket #status{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:7px 14px 12px;background:#0a1d12;border-top:1px solid #4fbf80;color:#d6f2e0}
 /* 문구멍·CCTV 아이콘: 평소엔 흐리게, 첫 노크 동안 한 번만 밝힌다 */
 .ic{width:15px;height:15px;margin-right:5px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;opacity:.55}
 body.knock-tip #btn-look,body.knock-tip #btn-cctv{opacity:1;color:#fff3cf;border-color:#ffcf6a;box-shadow:0 0 12px rgba(255,200,90,.55)}
@@ -599,12 +651,12 @@ body.knock-tip .ic{opacity:1}
 
 /* 거래 용어 안내(main.js openTerms): 왼쪽 표식은 주문 칸의 실제 버튼과 같은 모양. 뒤의 거래 화면이 비쳐 어느 버튼 이야기인지 보인다 */
 #terms{background:#040609a0;--tb:20px}   /* --tb: 카드 아래 여백 */
-.tm-card{width:min(560px,92vw);max-height:96vh;overflow-y:auto;padding:20px 28px 0;word-break:keep-all}
+.tm-card{--panel:#040906;width:min(560px,92vw);max-height:96vh;overflow-y:auto;padding:18px 26px 0;border:3px double #2f7a4c;word-break:keep-all}
 .tm-card h2{margin:0 0 4px;font-size:19px;text-align:center}
 .tm-sub{font-size:12.5px;text-align:center;color:#74838d}
 .tm-card dl{display:grid;gap:12px;margin:16px 0 14px}
 .tm-card dl>div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px;align-items:center}
-.tm-k{display:block;padding:2px 0;text-align:center;font-size:13.5px;font-weight:700;color:#e8f8ff;background:#1d3b4a;border:1px solid #4fd1ff}
+.tm-k{display:block;padding:2px 0;text-align:center;font-size:13.5px;font-weight:700;color:#f0fff5;background:#154429;border:1px solid #59d08c}
 .tm-k.up1{color:#04140b;background:#1fc46a;border-color:#1fc46a}.tm-k.dn1{color:#1a0505;background:#ff5a5a;border-color:#ff5a5a}
 .tm-card svg{display:block;width:100%;margin-top:5px;fill:none;stroke-width:1.8;stroke-linejoin:round}
 .tm-card text{fill:#8fa0ac;font-size:10.5px}
